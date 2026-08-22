@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SecureDoc-LI</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== LOGIN VIEW ===== -->
+<div id="login-view" class="auth-screen">
+  <div class="auth-card">
+    <div class="logo">🔒 SecureDoc<span>-LI</span></div>
+    <p class="subtitle">Secure Digital Document Management for Legal &amp; Investigation Records</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="login-tab">Login</button>
+      <button class="tab-btn" data-tab="register-tab">Register</button>
+    </div>
+
+    <form id="login-tab" class="tab-panel active">
+      <input type="text" id="login-username" placeholder="Username" required />
+      <input type="password" id="login-password" placeholder="Password" required />
+      <button type="submit" class="btn-primary">Login</button>
+      <p id="login-error" class="error-text"></p>
+    </form>
+
+    <form id="register-tab" class="tab-panel">
+      <input type="text" id="reg-username" placeholder="Username" required />
+      <input type="password" id="reg-password" placeholder="Password" required />
+      <select id="reg-role" required>
+        <option value="">Select role...</option>
+        <option value="administrator">Administrator</option>
+        <option value="investigator">Investigator</option>
+        <option value="forensic_officer">Forensic Officer</option>
+        <option value="lawyer">Lawyer</option>
+        <option value="case_supervisor">Case Supervisor</option>
+        <option value="auditor">Auditor</option>
+      </select>
+      <button type="submit" class="btn-primary">Create Account</button>
+      <p id="register-error" class="error-text"></p>
+      <p id="register-success" class="success-text"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ===== APP VIEW ===== -->
+<div id="app-view" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="logo">🔒 SecureDoc<span>-LI</span></div>
+    <nav>
+      <button class="nav-btn active" data-view="dashboard">📊 Dashboard</button>
+      <button class="nav-btn" data-view="upload">📤 Upload Document</button>
+      <button class="nav-btn" data-view="documents">📁 Documents</button>
+      <button class="nav-btn" data-view="audit">🧾 Audit &amp; Chain-of-Custody</button>
+    </nav>
+    <div class="user-box">
+      <div id="user-name">-</div>
+      <div id="user-role" class="role-pill">-</div>
+      <button id="logout-btn">Logout</button>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <!-- Dashboard -->
+    <section id="view-dashboard" class="view">
+      <h1>Dashboard</h1>
+      <div class="stat-grid" id="stat-grid"></div>
+      <div class="panel">
+        <h2>Documents by AI-Classified Category</h2>
+        <div id="category-bars"></div>
+      </div>
+    </section>
+
+    <!-- Upload -->
+    <section id="view-upload" class="view hidden">
+      <h1>Upload Document</h1>
+      <div class="panel">
+        <form id="upload-form">
+          <label>Case ID (optional)</label>
+          <input type="text" id="upload-case-id" placeholder="e.g. CASE-2026-014" />
+          <label>File</label>
+          <input type="file" id="upload-file" required />
+          <button type="submit" class="btn-primary">Encrypt &amp; Upload</button>
+        </form>
+        <div id="upload-result"></div>
+      </div>
+    </section>
+
+    <!-- Documents -->
+    <section id="view-documents" class="view hidden">
+      <h1>Documents</h1>
+      <div class="panel">
+        <table id="documents-table">
+          <thead>
+            <tr>
+              <th>Filename</th><th>Category</th><th>Case</th><th>Risk</th>
+              <th>SHA-256</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Audit -->
+    <section id="view-audit" class="view hidden">
+      <h1>Audit &amp; Chain-of-Custody</h1>
+      <div class="panel">
+        <button id="verify-chain-btn" class="btn-secondary">Verify Full Audit Chain Integrity</button>
+        <div id="chain-result"></div>
+      </div>
+      <div class="panel">
+        <h2>Recent Audit Records</h2>
+        <table id="audit-table">
+          <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Doc ID</th><th>Details</th><th>Record Hash</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== DOCUMENT MODAL (audit trail for a single doc) ===== -->
+<div id="doc-modal" class="modal hidden">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close-btn">&times;</button>
+    <h2 id="modal-title">Chain of Custody</h2>
+    <table id="modal-table">
+      <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Details</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
